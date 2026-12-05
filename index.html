@@ -496,6 +496,17 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 <!-- 想去想食 -->
 <section id="wish">
   <h2 class="sec-title"><span class="blob" style="--c:var(--coral)" data-icon="bowl"></span>想去 · 想食<small id="wishCount"></small></h2>
+  <div class="card" style="padding:14px 18px;margin-bottom:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+      <strong style="font-weight:400;font-size:15px">🗺️ Naver Map 收藏清單：</strong>
+      <a class="map-btn" style="margin-top:0" href="https://naver.me/5SKDBZ42" target="_blank" rel="noopener">一人食✌️</a>
+      <a class="map-btn" style="margin-top:0" href="https://naver.me/xF4nInCw" target="_blank" rel="noopener">江南</a>
+      <a class="map-btn" style="margin-top:0" href="https://naver.me/F1a5Klc5" target="_blank" rel="noopener">延禧洞</a>
+      <a class="map-btn" style="margin-top:0" href="https://naver.me/FvTyjLHE" target="_blank" rel="noopener">弘大</a>
+      <a class="map-btn" style="margin-top:0" href="https://naver.me/5ECDGofu" target="_blank" rel="noopener">延南洞</a>
+      <a class="map-btn" style="margin-top:0" href="https://naver.me/xNpxAgeV" target="_blank" rel="noopener">漢南洞</a>
+    </div>
+  </div>
   <div class="filters" id="wishFilters" role="group" aria-label="篩選類別"></div>
   <div id="wishGroups"></div>
 </section>
@@ -593,6 +604,18 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
       <p class="note">路線由房東提供。AREX 直達車資約 ₩13,000（以官方最新為準）；凌晨抵達記得先查首班車時間。</p>
     </article>
   </div>
+  <article class="card stay-card" style="margin-top:20px">
+    <div class="stay-body">
+      <h3>深圳羅湖口岸萬象城亞朵酒店</h3>
+      <p class="sub">深圳 · 12/29（二）自助 check-in</p>
+      <dl class="info">
+        <dt>地址</dt><dd>廣東省深圳市羅湖區和平路 1076 號（深鐵大廈內，近羅湖口岸／萬象城）<button class="copy" data-copy="深圳市罗湖区和平路1076号">複製</button></dd>
+        <dt>入住</dt><dd>12/29（二）（待確認，標準 14:00 後）</dd>
+        <dt>退房</dt><dd>待填</dd>
+      </dl>
+      <a class="btn-link" href="https://www.agoda.com/sh-app/n9FMlLDNDBY" target="_blank" rel="noopener">喺 Agoda 睇詳情</a>
+    </div>
+  </article>
 </section>
 
 <!-- 待辦清單 -->
@@ -646,16 +669,17 @@ const DAYS = [
     {time:'午餐', title:'無垢屋 무구옥（蔘雞湯）', note:'北韓式蔘雞湯，招牌「蔘雞白飯」₩18,000。午市最後落單 14:00，唔收預約，用 CatchTable 或現場排隊。', modes:[], icon:'bowl',
      place:{addr:'서울 종로구 율곡로1길 7 1층', q:'무구옥'}},
     {time:'下午', title:'安國站附近 cafe 路跑', note:'', modes:[], icon:'cup'},
+    {time:'下午', title:'整戒指（나비상점공방 木製戒指）', note:'木製戒指工作坊。', modes:[], icon:'ring',
+     place:{addr:'서울 종로구 계동길 122-1', q:'나비상점공방'}},
     {time:'16:00 後', title:'入住 Unplug Anguk', note:'密碼鎖入住，入住流程要先聯絡房東。', modes:[], icon:'house'},
     {time:'晚餐', title:'開城餃子宮 개성만두 궁', note:'米芝蓮必比登，仁寺洞。開城式大餃子同牛骨湯。星期三晚市 16:00–20:30。', modes:[], icon:'bowl',
      place:{addr:'서울 종로구 인사동10길 11-3', q:'개성만두 궁'}},
-    {time:'宵夜', title:'獵奇炒年糕外賣', note:'用外賣 app 叫去住處。', modes:[], icon:'bowl'}
+    {time:'宵夜', title:'獵奇炒年糕外賣 + 炸雞', note:'用外賣 app 叫去住處。', modes:[], icon:'bowl'}
   ]},
-  {date:'12/24', wd:'四', title:'醬油蟹 + 明洞 + 整戒指', area:'平安夜', areas:['明洞'], c:'var(--yellow)', items:[
+  {date:'12/24', wd:'四', title:'醬油蟹 + 明洞', area:'平安夜', areas:['明洞'], c:'var(--yellow)', items:[
     {time:'午餐', title:'Odarijip 醬油蟹（已訂 Savoy Hotel 店）', note:'喺明洞 Savoy Hotel。明洞仲有另一間 Odarijip，唔好去錯。', modes:[], icon:'crab', must:true,
      place:{addr:'서울 중구 명동8나길 10 사보이호텔', q:'오다리집 사보이호텔점'}},
     {time:'待定', title:'明洞', note:'', modes:[], icon:'store'},
-    {time:'待定', title:'整戒指（木製戒指工作坊）', note:'', modes:[], icon:'ring'},
     {time:'晚餐', title:'明洞街頭小食', note:'中午食完醬油蟹，夜晚行明洞順便食小食。想坐低食就去明洞餃子（明洞교자，米芝蓮推介，刀削麵同餃子，10:30–21:00）。', modes:[], icon:'bowl',
      place:{addr:'서울 중구 명동10길 29（明洞餃子）', q:'명동교자 본점'}}
   ]},
@@ -673,12 +697,15 @@ const DAYS = [
   {date:'12/27', wd:'日', title:'聖水洞 + 東大門', area:'', areas:['聖水','東大門'], c:'var(--sky)', items:[
     {time:'上午', title:"I'm donut? 聖水店", note:'星期日聖水人多，早啲去排隊。', modes:[], icon:'donut',
      place:{addr:'서울 성동구 연무장길 37-30 1층', q:'아임도넛 성수점'}},
+    {time:'上午', title:'S-Factory Disney 聖誕快閃', note:'聖水 S-Factory 聖誕快閃活動。', modes:[], icon:'star',
+     place:{addr:'서울 성동구 연무장15길 11 에스팩토리', q:'에스팩토리'}},
     {time:'午餐', title:'계월곰탕 Kyewol Gomtang', note:'米芝蓮必比登，雞肉湯飯，清湯唔太飽，啱今日食勻甜品。營業時間未搵到，去之前喺 Naver Map 睇定。', modes:[], icon:'bowl',
      place:{addr:'서울 성동구 성덕정3길 8', q:'계월곰탕'}},
     {time:'下午', title:'Rafre Fruit 水果小蛋糕', note:'同 Maman Gelato 都喺聖水，可以二揀一或者兩間 share。', modes:[], icon:'cup',
      place:{addr:'서울 성동구 서울숲2길 8-8 2층', q:'라프레플루트 성수'}},
-    {time:'下午', title:'Maman Gelato', note:'', modes:[], icon:'icecream',
-     place:{addr:'서울 성동구 연무장9길 8', q:'마망젤라또 성수'}},
+    {time:'下午', title:'Maman Gelato', note:'推開心果味！', modes:[], icon:'icecream',
+     place:{addr:'서울 성동구 연무장9길 8', q:'마망젤라또 성수'},
+     links:[{label:'IG Reel', url:'https://www.instagram.com/reel/DfoqZHIA2dS/'}]},
     {time:'下午', title:'New Mix 咖啡買手信', note:'星期一休息，呢日一定要買。有 10 條裝禮盒（₩12,900）。', modes:[], icon:'gift', must:true,
      place:{addr:'서울 성동구 연무장3길 3 1층', q:'뉴믹스커피 성수'}},
     {time:'晚上', title:'Dundun 東大門：行街 + 晚餐', note:'Daiso（3F）、Olive Young（B2）、8seconds（2F）一次過買晒。晚餐可以食 8 樓美食廣場或者 7 樓 Ashley Queens 自助餐。商場 10:30–21:00，餐廳 11:00–21:00，最好 19:00 前到。', modes:[], icon:'store',
@@ -693,7 +720,8 @@ const DAYS = [
     {time:'22:10', title:'OZ831 返深圳', note:'韓亞航空。', modes:['plane'], icon:'plane'}
   ]},
   {date:'12/29', wd:'二', title:'入住亞朵酒店', area:'深圳', areas:[], c:'var(--green)', items:[
-    {time:'待定', title:'入住深圳機場附近嘅亞朵酒店', note:'', modes:[], icon:'house'}
+    {time:'待定', title:'自助 check-in 深圳羅湖口岸萬象城亞朵酒店', note:'深圳市羅湖區和平路 1076 號（深鐵大廈內，近羅湖口岸／萬象城）。', modes:[], icon:'house',
+     links:[{label:'Agoda', url:'https://www.agoda.com/sh-app/n9FMlLDNDBY'}]}
   ]}
 ];
 
@@ -721,7 +749,8 @@ const WISH = [
      {label:'聖水店（雙重確認）', addr:'서울 성동구 연무장길 37-30 1층', q:'아임도넛 성수점'},
      {label:'弘大店（單一來源，只做外賣）', addr:'서울 마포구 와우산로21길 14 서교빌딩 1층', q:'아임도넛 홍대점'}]},
   {g:'food', name:'Neoul Gongdeok', ko:'', icon:'fish', note:'魚生。搵唔到肯定係邊間，可以俾我韓文名或者 IG', conf:'待確認', areas:[], branches:[]},
-  {g:'food', name:'Maman Gelato', ko:'마망젤라또', icon:'icecream', note:'Gelato。首爾搵到聖水一間（京畿道盆唐都有分店）', conf:'單一來源', areas:['聖水'],
+  {g:'food', name:'Maman Gelato', ko:'마망젤라또', icon:'icecream', note:'Gelato，推開心果味好濃！首爾搵到聖水一間（京畿道盆唐都有分店）', conf:'雙重確認', areas:['聖水'],
+   links:[{label:'IG Reel', url:'https://www.instagram.com/reel/DfoqZHIA2dS/'}],
    branches:[{label:'聖水', addr:'서울 성동구 연무장9길 8', q:'마망젤라또 성수'}]},
   {g:'food', name:'無垢屋', ko:'무구옥', note:'北韓式蔘雞湯，招牌「蔘雞白飯」₩18,000。唔收預約，用 CatchTable 或現場排隊', conf:'雙重確認', areas:['安國'],
    hours:'11:00–21:00（15:00–17:30 落場），最後落單 14:00／20:00',
@@ -736,6 +765,38 @@ const WISH = [
              {label:'另一間明洞店（唔係呢間）', addr:'서울 중구 명동8나길 28 2층', q:'오다리집 명동'}]},
   {g:'food', name:'네시사분', ko:'', icon:'donut', note:'甜品 cafe（可頌窩夫、蛋糕）', conf:'單一來源', areas:[],
    branches:[{label:'麻浦區', addr:'서울 마포구 성미산로 190-8 1층', q:'네시사분'}]},
+  {g:'food', name:'HanwooDaum 弘大總店', ko:'한우다움 홍대본점', note:'專人代烤韓牛、韓牛生牛肉拌飯、黑松露牛肉炒飯，可用 CatchTable 訂位', conf:'雙重確認', areas:['弘大'],
+   links:[{label:'CatchTable', url:'https://www.catchtable.net/zh-TW/shop/hanwoodaum'}, {label:'Google Maps', url:'https://maps.app.goo.gl/eBozLapssmiEXee98?g_st=iw'}],
+   branches:[{label:'弘大', addr:'서울 마포구 양화로16길 34 2,3층', q:'한우다움 홍대본점'}]},
+  {g:'food', name:'할매기름집 荷爾邁油屋', ko:'할매기름집 홍대점', note:'韓式煎餅（泡菜餅、蔥餅、芝士粟米餅）、宵夜小酌，營業至凌晨 02:00', conf:'雙重確認', areas:['弘大'],
+   links:[{label:'Google Maps', url:'https://maps.app.goo.gl/YCVp34bwMuJKXBVp7?g_st=iw'}],
+   branches:[{label:'弘大', addr:'서울 마포구 어울마당로 51', q:'할매기름집 홍대점'}]},
+  {g:'food', name:'나는굴찜（i am oyster）', ko:'나는굴찜', icon:'fish', note:'季節限定蒸牡蠣，一年只開約 5 個月（今季 11/19 開），推牡蠣菜包肉、涼拌牡蠣', conf:'雙重確認', areas:['明洞'],
+   links:[{label:'IG Reel', url:'https://www.instagram.com/reel/Df_Uq4KvPxo/'}, {label:'Naver Map', url:'https://naver.me/GDQ69UpO'}, {label:'Google Maps', url:'https://maps.app.goo.gl/5bcoVBfn9kshqqSYA?g_st=iw'}],
+   branches:[{label:'明洞附近（茶洞／乙支路）', addr:'서울 중구 다동 121-3', q:'나는굴찜'}]},
+  {g:'food', name:'연어롭다', note:'魚生 & pasta', brand:true, q:'연어롭다'},
+  {g:'food', name:'JogaeDo', note:'貝！要預先喺 CatchTable 攞定位', brand:true, q:'조개도'},
+  {g:'food', name:'鳳山精肉 弘大本店', note:'弘大 · 韓牛、豬肉', brand:true, q:'봉산정육 홍대'},
+  {g:'food', name:'花蟹世界', note:'弘大 · 醬蟹', brand:true, q:'꽃게세상 홍대'},
+  {g:'food', name:'鐘路雞林蒜蓉辣雞湯', note:'弘大 · 蒜蓉辣雞湯', brand:true, q:'종로계림마늘닭도리탕 홍대'},
+  {g:'food', name:'小神仙奶油辣排骨', note:'弘大 · 奶油辣排骨', brand:true, q:'소신선 홍대'},
+  {g:'food', name:'솥솥 Solsot', note:'弘大 · 釜飯', brand:true, q:'솥솥 홍대'},
+  {g:'food', name:'雨耳樂 우이락', note:'望遠市場 · 炸辣椒', brand:true, q:'우이락 망원'},
+  {g:'food', name:'望遠年糕排骨 망원떡갈비', note:'望遠市場 · 韓式漢堡排', brand:true, q:'망원떡갈비'},
+  {g:'food', name:'動動糖餅 훈훈호떡', note:'望遠市場 · 芝士糖餅', brand:true, q:'훈훈호떡 망원'},
+  {g:'food', name:'QS 炸雞 큐스닭강정', note:'望遠市場 · 炸雞', brand:true, q:'큐스닭강정 망원'},
+  {g:'food', name:'酥脆馬車 바삭마차', note:'望遠市場 · 炸豬排（似上過《黑白大廚》）', brand:true, q:'바삭마차 망원'},
+  {g:'food', name:'水刺醬蟹', note:'明洞 · 醬蟹', brand:true, q:'수라간장게장 명동'},
+  {g:'food', name:'神仙雪濃湯', note:'明洞 · 雪濃湯', brand:true, q:'신선설농탕 명동'},
+  {g:'food', name:'Puradak 炸雞', note:'明洞 · 黑蒜、青陽辣椒蛋黃醬', brand:true, q:'푸라닭 명동'},
+  {g:'food', name:'이가네갈비', note:'明洞 · 辣排骨鍋', brand:true, q:'이가네갈비 명동'},
+  {g:'food', name:'JOJO 蛤蜊刀削麵 조조칼국수', note:'聖水 · 10:00–21:30（平日 16:00–17:00 午休）', brand:true, q:'조조칼국수 성수'},
+  {g:'food', name:'烤黨', note:'聖水 · 烤肉 · 15:00–23:00', brand:true, q:'꿉당 성수'},
+  {g:'food', name:'聖水馬鈴薯排骨湯 감자탕', note:'聖水 · 馬鈴薯排骨湯', brand:true, q:'소문난성수감자탕'},
+  {g:'food', name:'계자람', note:'聖水 · 烤雞、辣雞腳', brand:true, q:'계자람 성수'},
+  {g:'food', name:'Nongdam', note:'梨泰院 · 辣奶油意粉', brand:true, q:'농담 이태원'},
+  {g:'food', name:'Mapo Ox Bone Soup', note:'牛骨湯', brand:true, q:'마포옥'},
+  {g:'food', name:'炸雞連鎖點揀', note:'Pelicana（原味醬油）、Puradak（黑蒜甜醬）、60 炸雞（推無骨）、自擔（辣）、好食二隻雞（醬油）、處家（辣醬蒜香）', brand:true, q:'치킨'},
   // 咖啡店
   {g:'cafe', name:'chi', ko:'', note:'搵唔到肯定係邊間，要你補充（例如區域或 IG）', conf:'待確認', areas:[], branches:[]},
   {g:'cafe', name:'Rafre Fruit', ko:'라프레플루트', note:'水果小蛋糕', conf:'單一來源', areas:['聖水'],
@@ -744,6 +805,31 @@ const WISH = [
      {label:'西村', addr:'서울 종로구 필운대로 53-30', q:'라프레플루트 서촌'}]},
   {g:'cafe', name:'Oats Coffee', ko:'오츠커피', note:'你寫弘大；最近弘大嘅係延南店', conf:'單一來源', areas:['弘大'],
    branches:[{label:'延南店', addr:'서울 마포구 성미산로29길 29-8 1층', q:'오츠커피 연남'}]},
+  {g:'cafe', name:'Ilgi 일기', note:'延南洞 · 法式西多 + 薯蓉', brand:true, q:'일기 연남'},
+  {g:'cafe', name:'Artist Bakery', note:'安國 · 早餐、麵包 · 07:30–20:00', brand:true, q:'아티스트베이커리 안국'},
+  {g:'cafe', name:'London Bagel Museum', note:'安國 · 貝果 · 07:00–18:00，早啲去', brand:true, q:'런던베이글뮤지엄 안국'},
+  {g:'cafe', name:'Cafe Layered', note:'安國 / 弘大 · 司康、蛋糕 · 安國 08:00–22:00', brand:true, q:'카페레이어드 안국'},
+  {g:'cafe', name:'Onion', note:'安國 · 韓屋 cafe', brand:true, q:'어니언 안국'},
+  {g:'cafe', name:'프랑스루브르바게트 Grand Seoul 店', note:'鐘路 · 乳酪糯米糍 찹쌀떡、楊枝甘露貝果 · 08:00 開', brand:true, q:'프랑스루브르바게트 그랑서울'},
+  {g:'cafe', name:'Brick Bagel', note:'弘大 · 水果貝果', brand:true, q:'브릭베이글 홍대'},
+  {g:'cafe', name:'Colline', note:'弘大 · 柿子冰（季節限定）', brand:true, q:'콜린 홍대'},
+  {g:'cafe', name:'Parole & Langue', note:'弘大 · 法式小蛋糕', brand:true, q:'파롤앤랑그 연남'},
+  {g:'cafe', name:'JO&DAWSON', note:'弘大 · 法式多士 · 10:00–20:00', brand:true, q:'조앤도슨 연남'},
+  {g:'cafe', name:'Avek Cheri the park 아벡쉐리 더파크', note:'弘大 · 開心果奶油鹽麵包 · 09:00–21:00', brand:true, q:'아벡쉐리 더파크'},
+  {g:'cafe', name:'申李道家', note:'弘大 · 韓屋 cafe · 11:00–23:30', brand:true, q:'신이도가 홍대'},
+  {g:'cafe', name:'offer bakery cafe 오퍼 카페', note:'弘大 · 鹽麵包、可頌 · 09:00–22:00', brand:true, q:'오퍼카페 홍대'},
+  {g:'cafe', name:'turtle hip', note:'弘大 · 顏值蛋糕 · 12:00–21:00', brand:true, q:'터틀힙 홍대'},
+  {g:'cafe', name:'super coffee', note:'弘大 · 士多啤梨牛奶', brand:true, q:'슈퍼커피 홍대'},
+  {g:'cafe', name:'Ugly Bakery', note:'望遠市場 · 猛瑪包 · 12:00–21:00', brand:true, q:'어글리베이커리 망원'},
+  {g:'cafe', name:'Butty Sandwich', note:'聖水 · 三文治 · 09:00–19:00', brand:true, q:'버티샌드위치 성수'},
+  {g:'cafe', name:'Haz Bakery', note:'聖水 · 爆餡貝果 · 10:30–20:30', brand:true, q:'헤즈베이커리 성수'},
+  {g:'cafe', name:'MeiTaWang 蛋撻', note:'聖水 · 10:00–22:00', brand:true, q:'메이타왕 성수'},
+  {g:'cafe', name:'Standard Bread', note:'聖水 · 法式多士 · 09:00–21:00', brand:true, q:'스탠다드브레드 성수'},
+  {g:'cafe', name:'vetiver', note:'聖水 · 黑芝麻維也納咖啡', brand:true, q:'베티버 성수'},
+  {g:'cafe', name:'Milky shop', note:'聖水 · 焦糖牛油曲奇', brand:true, q:'밀키샵 성수'},
+  {g:'cafe', name:'Cliff', note:'梨泰院 · cafe', brand:true, q:'클리프 이태원'},
+  {g:'cafe', name:'Compose Coffee', note:'連鎖 · 生朱古力 latte ₩4,500（凍飲限定）、紅豆年糕奶昔', brand:true, q:'컴포즈커피'},
+  {g:'cafe', name:'Mega Coffee', note:'連鎖 · 爆谷沙冰', brand:true, q:'메가커피'},
   // 舖頭 / 商場
   {g:'shop', name:'SPAO', note:'韓國平價時裝', brand:true, q:'스파오'},
   {g:'shop', name:'DAISO', note:'Dundun 3 樓成層都係', brand:true, q:'다이소'},
@@ -754,6 +840,19 @@ const WISH = [
    hours:'10:30–21:00（餐廳 11:00–21:00）',
    branches:[{label:'東大門歷史文化公園站 11／12 號出口', addr:'서울 중구 을지로 264', q:'던던 동대문'}]},
   {g:'shop', name:'8seconds', note:'Dundun 2 樓有分店', brand:true, q:'에잇세컨즈'},
+  {g:'shop', name:'Object', note:'弘大 · 韓國設計文具小物', brand:true, q:'오브젝트 서교점'},
+  {g:'shop', name:'adidas 弘大店', note:'新款＋限量款', brand:true, q:'아디다스 홍대'},
+  {g:'shop', name:'animate', note:'弘大 · 動漫周邊', brand:true, q:'애니메이트 홍대'},
+  {g:'shop', name:'Withmuu', note:'弘大 · 偶像周邊＋專輯', brand:true, q:'위드뮤 홍대'},
+  {g:'shop', name:'MIROMIRO', note:'弘大 · 韓系小姐姐風服飾', brand:true, q:'미로미로 홍대'},
+  {g:'shop', name:'弘大入口站 1/4 號出口商場區', note:'E-Square、AK Plaza、Butter / Artbox / Shoopen', brand:true, q:'AK플라자 홍대'},
+  {g:'shop', name:'弘大 8/9 號出口主街・女人街', note:'M Playground、Another Awesome、Troubadour', brand:true, q:'엠플레이그라운드 홍대'},
+  {g:'shop', name:'弘大 9 號出口往合井潮牌街（Jandari-ro）', note:'COVERNAT、FALLET、thisisneverthat、What it isNt、LMC、STYLENANDA、LEE', brand:true, q:'잔다리로'},
+  {g:'shop', name:'Zero Space', note:'望遠市場 · 文創 · 11:30–19:30', brand:true, q:'제로스페이스 망원'},
+  {g:'shop', name:'JUUNEEDU', note:'明洞 · 韓國可愛睡衣 · 10:30–21:30', brand:true, q:'쥬니쥬 명동'},
+  {g:'shop', name:'明洞服飾街', note:'Sinoon（女裝）、SAPPUN（女鞋）、NICK&NICOLE、EPT（波鞋）', brand:true, q:'명동 쇼핑'},
+  {g:'shop', name:'樂天百貨明洞總店 9F Kinetic Ground', note:'Mardi Mercredi、Matin Kim、SATUR、STAND OIL、Fennec、depound、O!Oi、UGG · 10:30–20:00', brand:true, q:'롯데백화점 본점'},
+  {g:'shop', name:'聖水品牌街', note:'ONGO、Blue Elephant（眼鏡）、marithe、tamburins、COVERNAT、ROCKFISH、TNF、MUSINSA STANDARD、NYUNYU、STAND OIL、29CM HOME、Matin Kim', brand:true, q:'성수동 쇼핑'},
   // 人生四格
   {g:'photo', name:'도토리 공방 橡子漫畫', ko:'도토리 캐리커쳐 홍대', note:'手繪人像漫畫，可以畫成四格相款式（唔係影相機）。單人約 ₩9,000', conf:'單一來源', areas:['弘大'],
    branches:[{label:'弘大店', addr:'서울 마포구 홍익로3길 29', q:'도토리캐리커쳐 홍대'}]},
@@ -763,6 +862,7 @@ const WISH = [
   {g:'photo', name:'Eternalog', ko:'이터널로그', note:'60 年代歐洲風格嘅菲林影相機，₩6,000／人', conf:'單一來源', areas:['弘大'], hours:'12:00–22:00',
    branches:[{label:'弘大', addr:'서울 마포구 와우산로29길 48-24 1층', q:'이터널로그 홍대'}]},
   {g:'photo', name:'Cambag', note:'人生四格', brand:true, q:'Cambag'},
+  {g:'photo', name:'Dior 聖水', note:'聖水必影打卡位', brand:true, q:'디올 성수'},
   // 手信
   {g:'gift', name:'New Mix 咖啡', ko:'뉴믹스커피 · 성수', note:'即溶 mix coffee 專門店，有 10 條裝禮盒（₩12,900）', conf:'雙重確認', areas:['聖水'],
    hours:'11:00–20:00，星期一休息',
@@ -774,7 +874,8 @@ const WISH = [
   {g:'gift', name:'hetras', note:'香香的', brand:true, q:'hetras'},
   {g:'gift', name:'postes', note:'香水', brand:true, q:'postes'},
   {g:'gift', name:'rieti', note:'眼鏡', brand:true, q:'rieti'},
-  {g:'gift', name:'Osulloc', note:'抹茶', brand:true, q:'오설록'}
+  {g:'gift', name:'Osulloc', note:'抹茶', brand:true, q:'오설록'},
+  {g:'gift', name:'Queenesbucket 쿠엔즈버킷', note:'紫蘇油', brand:true, q:'쿠엔즈버킷'}
 ];
 const CONF_COLOR = {'雙重確認':'var(--green)', '單一來源':'var(--yellow-l)', '待確認':'var(--coral-l)', '連鎖店':'var(--sky-l)'};
 const naverLink = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q);
@@ -795,7 +896,9 @@ const SHOP = [
   {title:'Daiso', c:'var(--coral)', items:[
     'PDRN 透亮果凍濕敷棉', 'PDRN 透亮果凍面膜', 'Mamonde rose liquid mask 玫瑰液體面膜（Rosy Hyalon 細裝）']},
   {title:'便利店 / 樂天超市', c:'var(--yellow)', items:[
-    'to go yogurt 蜜糖味', '咖啡糖', 'Lotte 杜拜朱古力批', 'Zero 牌子']}
+    'to go yogurt 蜜糖味', '咖啡糖', 'Lotte 杜拜朱古力批', 'Zero 牌子',
+    '咖啡糖點揀：The Coffee Bean 紫罐（奶香）／ IMINT 黑罐（濃）／ 金罐（清爽）／ Mega 黃罐（甜）',
+    '農心 감바스 짜파게티（蒜香蝦味炸醬麵）']}
 ];
 
 // 機場交通（房東提供）
@@ -817,7 +920,7 @@ const TODO = [
     ['手套', false], ['heattech x 3', false], ['內衣褲 x6 / 睡衣', false], ['厚褸', false]]},
   {title:'盥洗 & 藥品', c:'var(--green)', icon:'bottle', items:[
     ['牙刷 / 牙膏', false], ['洗頭水 & 護髮素', false], ['搽面 & 洗面', false], ['lotion', false],
-    ['常用藥（感冒 / 腸胃 / 止痛）', false], ['口罩', false], ['濕紙巾 / 紙巾', false], ['洗衫珠珠 (wmf)', false]]},
+    ['常用藥（感冒 / 腸胃 / 止痛）', false], ['口罩', false], ['濕紙巾 / 紙巾', false], ['洗衫珠珠', false], ['一次性毛巾 / 乾髮帽 (wmf)', false]]},
   {title:'其他', c:'var(--coral-l)', icon:'bag', items:[
     ['handcarry 袋', false], ['景點 / 餐廳訂位', false], ['遮', false], ['叉電線', false], ['轉插 (nws)', false], ['相機 (nws)', false]]}
 ];
@@ -914,6 +1017,7 @@ function renderDay(i, animate){
           <h4>${esc(it.title)}</h4>
           ${it.note ? `<p>${esc(it.note)}</p>` : ''}
           ${it.place ? `<div class="tl-place"><span>${esc(it.place.addr)}</span><a class="map-btn" href="${naverLink(it.place.q)}" target="_blank" rel="noopener">${ICONS.pin}Naver Map</a></div>` : ''}
+          ${it.links && it.links.length ? `<div class="tl-place">${it.links.map(l => `<a class="map-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS.pin}${esc(l.label)}</a>`).join('')}</div>` : ''}
           ${it.modes.length ? `<div class="tags">${it.modes.map(tagHTML).join('')}</div>` : ''}
         </div>
       </li>`).join('')}</ol>`;
@@ -988,6 +1092,7 @@ function wishCard(w){
     </div>
     ${w.note ? `<p>${esc(w.note)}</p>` : ''}
     ${w.hours ? `<p>營業：${esc(w.hours)}</p>` : ''}
+    ${w.links && w.links.length ? `<div class="tl-place" style="margin-top:0">${w.links.map(l => `<a class="map-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS.pin}${esc(l.label)}</a>`).join('')}</div>` : ''}
     <div class="badges">${w.must ? mustHTML : ''}<span class="conf" style="--c:${CONF_COLOR[w.conf] || '#fff'}">${esc(w.conf)}</span></div>
     ${branches}
   </div>`;
