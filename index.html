@@ -447,7 +447,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
         <div class="cd" style="--c:var(--sky)"><b id="cd-m">--</b><span>分</span></div>
         <div class="cd" style="--c:var(--green)"><b id="cd-s">--</b><span>秒</span></div>
       </div>
-      <p class="cd-note" id="cd-note">距離 OZ832 起飛</p>
+      <p class="cd-note" id="cd-note">距離 KE838 起飛</p>
     </div>
   </div>
 </section>
@@ -464,9 +464,9 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
         <div style="text-align:right"><b>ICN</b><small>首爾仁川</small></div>
       </div>
       <div class="ticket-info">
-        <div><small>航班</small><b>OZ832</b></div>
+        <div><small>航班</small><b>KE838</b></div>
         <div><small>起飛</small><b>02:25</b></div>
-        <div><small>航空公司</small><b>韓亞航空</b></div>
+        <div><small>航空公司</small><b>大韓航空</b></div>
       </div>
     </article>
     <article class="card ticket" style="--c:var(--coral)">
@@ -477,9 +477,9 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
         <div style="text-align:right"><b>SZX</b><small>深圳寶安</small></div>
       </div>
       <div class="ticket-info">
-        <div><small>航班</small><b>OZ831</b></div>
+        <div><small>航班</small><b>KE837</b></div>
         <div><small>起飛</small><b>22:10</b></div>
-        <div><small>航空公司</small><b>韓亞航空</b></div>
+        <div><small>航空公司</small><b>大韓航空</b></div>
       </div>
     </article>
   </div>
@@ -644,8 +644,8 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 
 <script>
 /* ===== 行程資料：要改行程就改呢度 ===== */
-const DEPART = new Date('2026-12-23T02:25:00+08:00'); // OZ832 深圳時間
-const RETURN = new Date('2026-12-28T22:10:00+09:00'); // OZ831 首爾時間
+const DEPART = new Date('2026-12-23T02:25:00+08:00'); // KE838 深圳時間
+const RETURN = new Date('2026-12-28T22:10:00+09:00'); // KE837 首爾時間
 
 // 交通標籤
 const MODES = {
@@ -662,7 +662,7 @@ const MODES = {
 // areas：未排嘅日子會顯示呢啲區嘅想去地方
 const DAYS = [
   {date:'12/23', wd:'三', title:'安國', area:'抵達首爾', areas:['安國'], c:'var(--sky)', items:[
-    {time:'02:25', title:'OZ832 由深圳起飛', note:'韓亞航空凌晨班機。', modes:['plane'], icon:'plane'},
+    {time:'02:25', title:'KE838 由深圳起飛', note:'大韓航空凌晨班機。', modes:['plane'], icon:'plane'},
     {time:'抵達後', title:'仁川機場 → 市區', note:'房東推薦機場巴士 6011：T1 一樓 5B 月台／T2 B1 層 31 號月台上車，₩17,000，安國站落車行 4 分鐘到住處。', modes:['bus'], icon:'bus'},
     {time:'上午', title:'汗蒸幕 SPAREX', note:'東大門 Good Morning City B3，24 小時營業（凌晨 1–3 點清潔）。東大門歷史文化公園站 14 號出口。', modes:[], icon:'spa',
      place:{addr:'서울 중구 장충단로 247 굿모닝시티 B3', q:'스파렉스 굿모닝시티'}},
@@ -715,7 +715,7 @@ const DAYS = [
      place:{addr:'서울 종로구 북촌로5길 78', q:'황생가칼국수'}},
     {time:'日間', title:'？（待安排）', note:'可以喺安國／仁寺洞一帶補買手信（New Mix 星期一休息，要早啲買）。', modes:[], icon:'map'},
     {time:'出發去機場', title:'返仁川機場', note:'出發前喺 Naver Map 查定路線，預留足夠時間辦登機。', modes:['bus','train'], icon:'bus'},
-    {time:'22:10', title:'OZ831 返深圳', note:'韓亞航空。', modes:['plane'], icon:'plane'}
+    {time:'22:10', title:'KE837 返深圳', note:'大韓航空。', modes:['plane'], icon:'plane'}
   ]},
   {date:'12/29', wd:'二', title:'入住亞朵酒店', area:'深圳', areas:[], c:'var(--green)', items:[
     {time:'待定', title:'自助 check-in 深圳羅湖口岸萬象城亞朵酒店', note:'深圳市羅湖區和平路 1076 號（深鐵大廈內，近羅湖口岸／萬象城）。', modes:[], icon:'house',
@@ -1157,7 +1157,7 @@ function tick(){
   if (now < DEPART){
     const diff = DEPART - now;
     set(Math.floor(diff/864e5), pad(Math.floor(diff/36e5)%24), pad(Math.floor(diff/6e4)%60), pad(Math.floor(diff/1e3)%60));
-    cdNote.textContent = '距離 OZ832 起飛';
+    cdNote.textContent = '距離 KE838 起飛';
   } else if (now < RETURN){
     set('✈','旅','途','中');
     cdNote.textContent = '首爾玩緊！好好享受 ♡';
