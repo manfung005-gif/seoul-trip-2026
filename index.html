@@ -153,6 +153,8 @@ section:first-child{margin-top:0}
 .wish .ko{font-size:13px;opacity:.75;margin:0}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .conf{display:inline-flex;align-items:center;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 9px;background:var(--c)}
+.plan-badge{display:inline-flex;align-items:center;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 9px;background:var(--c,#fff);font-weight:700}
+.plan-badge.suggest{border-style:dashed;background:var(--paper);font-weight:400;opacity:.92}
 .branch{border-top:2px dashed var(--ink);padding-top:8px;display:grid;gap:4px}
 .branch small{font-size:12px;opacity:.75}
 .branch .addr{font-size:14px;overflow-wrap:anywhere}
@@ -1265,6 +1267,73 @@ document.getElementById('legend').insertAdjacentHTML('beforeend', Object.keys(MO
 const wishFilters = document.getElementById('wishFilters');
 const wishGroups = document.getElementById('wishGroups');
 let wishFilter = 'all';
+const GENERIC_KW = new Set(['弘大','明洞','聖水','安國','東大門','梨泰院','望遠','麻浦','鐘路','延南','延南洞','韓牛','炸雞','醬油蟹','咖啡','홍대','명동','성수','안국','동대문','이태원','망원','마포','종로','연남']);
+const AREA_REC = {
+  '安國': {days:[1,6], label:'Day 1 / 6（安國）'},
+  '鐘路': {days:[1,6], label:'Day 1 / 6（鐘路）'},
+  '明洞': {days:[2], label:'Day 2（明洞）'},
+  '梨泰院': {days:[2], label:'Day 2（梨泰院）'},
+  '弘大': {days:[3], label:'Day 3（弘大・延南）'},
+  '聖水': {days:[5], label:'Day 5（聖水）'},
+  '東大門': {days:[5], label:'Day 5（東大門）'},
+  '望遠': {days:[3,6], label:'Day 3 / 6（望遠）'},
+  '麻浦': {days:[3,6], label:'Day 3 / 6（麻浦）'}
+};
+function wishScheduledDays(w){
+  const keys = [];
+  const cleanName = w.name.replace(/（[^）]*）|\([^)]*\)/g, '').trim();
+  if (cleanName.length >= 2 && !GENERIC_KW.has(cleanName)) keys.push(cleanName);
+  if (w.name.length >= 2 && !GENERIC_KW.has(w.name)) keys.push(w.name);
+  if (w.ko && w.ko.length >= 2 && !GENERIC_KW.has(w.ko)) keys.push(w.ko);
+  if (w.name.includes('도토리')) keys.push('橡子漫畫');
+  if (w.name.includes('New Mix')) keys.push('New Mix');
+  if (w.name.includes('S-Factory')) keys.push('S-Factory');
+  if (w.name.includes('樂天百貨')) keys.push('樂天百貨');
+  if (w.name.includes('Dundun')) keys.push('Dundun');
+  if (w.name.includes('OLIVE YOUNG')) keys.push('Olive Young');
+  if (w.name.includes('DAISO')) keys.push('Daiso');
+  if (w.name.includes('8seconds')) keys.push('8seconds');
+  if (w.name.includes('Puradak')) keys.push('Puradak');
+  if (w.name.includes('神仙雪濃湯')) keys.push('神仙雪濃湯');
+  if (w.name.includes('나는굴찜')) keys.push('나는굴찜');
+  if (w.name.includes('HanwooDaum')) keys.push('HanwooDaum');
+  if (w.name.includes('Rafre')) keys.push('Rafre Fruit');
+  if (w.name.includes('Avek Cheri')) keys.push('Avek Cheri');
+  if (w.name.includes('offer bakery')) keys.push('offer bakery');
+  if (w.name.includes('Ilgi')) keys.push('Ilgi');
+  const hit = [];
+  DAYS.forEach((d, i) => {
+    const text = d.items.map(it => {
+      let note = it.note || '';
+      if (i === 5) note = note.replace(/（New Mix[^）]*）/g, '');
+      return [it.title, note, it.place && it.place.q || ''].join(' ');
+    }).join(' ').toLowerCase();
+    if (keys.some(k => text.includes(k.toLowerCase()))) hit.push(i + 1);
+  });
+  return hit;
+}
+function wishPlanBadge(w){
+  const days = wishScheduledDays(w);
+  if (days.length){
+    const first = DAYS[days[0] - 1];
+    const txt = days.length === 1
+      ? `✓ 已排 Day ${days[0]} · ${first.date}`
+      : `✓ 已排 ${days.map(n => 'Day ' + n).join('、')}`;
+    return `<span class="plan-badge" style="--c:${first.c}">${esc(txt)}</span>`;
+  }
+  const areas = w.areas || [];
+  if (areas.length === 1 && AREA_REC[areas[0]]){
+    return `<span class="plan-badge suggest">建議 ${esc(AREA_REC[areas[0]].label)}</span>`;
+  }
+  if (areas.length > 1){
+    const ds = [...new Set(areas.flatMap(a => (AREA_REC[a] && AREA_REC[a].days) || []))].sort((a,b) => a - b);
+    return `<span class="plan-badge suggest">建議 ${ds.map(n => 'Day ' + n).join(' / ')}（${esc(areas.join('・'))}）</span>`;
+  }
+  if (w.name.includes('漢南')) return `<span class="plan-badge suggest">建議 Day 2（梨泰院・漢南）</span>`;
+  if (w.name.includes('Bubing')) return `<span class="plan-badge suggest">建議 Day 1 / 6（安國附近）</span>`;
+  if (w.name.includes('炸雞連鎖')) return `<span class="plan-badge suggest">建議 Day 1 / 2（宵夜外賣）</span>`;
+  return `<span class="plan-badge suggest">待補地址再排</span>`;
+}
 function wishCard(w){
   const g = GROUPS.find(x => x.key === w.g);
   const icon = ICONS[w.icon || g.icon];
@@ -1288,7 +1357,7 @@ function wishCard(w){
     ${w.note ? `<p>${esc(w.note)}</p>` : ''}
     ${w.hours ? `<p>營業：${esc(w.hours)}</p>` : ''}
     ${w.links && w.links.length ? `<div class="tl-place" style="margin-top:0">${w.links.map(l => `<a class="map-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS.pin}${esc(l.label)}</a>`).join('')}</div>` : ''}
-    <div class="badges">${w.must ? mustHTML : ''}<span class="conf" style="--c:${CONF_COLOR[w.conf] || '#fff'}">${esc(w.conf)}</span></div>
+    <div class="badges">${w.must ? mustHTML : ''}${wishPlanBadge(w)}<span class="conf" style="--c:${CONF_COLOR[w.conf] || '#fff'}">${esc(w.conf)}</span></div>
     ${branches}
   </div>`;
 }
